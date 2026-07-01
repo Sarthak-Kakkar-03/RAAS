@@ -28,7 +28,43 @@ cp .env.example .env
 
 Then update the values in `.env` for your local setup.
 
-Start backend dependencies:
+Install backend dependencies:
+
+```bash
+uv sync
+```
+
+Start Chroma in a separate terminal:
+
+```bash
+uv run chroma run --host 127.0.0.1 --port 8001 --path data/chroma
+```
+
+Start the API in another terminal:
+
+```bash
+uv run uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Run the frontend in another terminal:
+
+```bash
+cd raas-frontend
+npm install
+npm run dev
+```
+
+Useful checks:
+
+```bash
+curl http://localhost:8000/health
+```
+
+The health response should include `"chroma_ok": true`. If it does not, verify the Chroma process is running on `127.0.0.1:8001`.
+
+## Local Docker Compose
+
+If you prefer Docker for local development, Compose starts both the API and Chroma:
 
 ```bash
 docker compose up -d

@@ -12,14 +12,32 @@ This app is the web interface for RaaS. It handles admin authentication, project
 
 ## Local Development
 
-Install dependencies and start the app:
+From the repo root, install backend dependencies:
+
+```bash
+uv sync
+```
+
+Start Chroma from the repo root in one terminal:
+
+```bash
+uv run chroma run --host 127.0.0.1 --port 8001 --path data/chroma
+```
+
+Start the API from the repo root in another terminal:
+
+```bash
+uv run uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+From this frontend directory, install dependencies and start the app:
 
 ```bash
 npm install
 npm run dev
 ```
 
-The frontend expects the backend and local services to be running from the repo root:
+If you prefer Docker for the backend services, run this from the repo root instead:
 
 ```bash
 docker compose up -d

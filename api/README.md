@@ -5,12 +5,25 @@ The FastAPI app is mounted under `api.main:app` and is served:
 - locally at `http://localhost:8000`
 - on Fly behind the frontend at `https://raas-sk.fly.dev/api`
 
-Common local run:
+Install dependencies:
 
 ```bash
 uv sync
+```
+
+Start Chroma in one terminal:
+
+```bash
+uv run chroma run --host 127.0.0.1 --port 8001 --path data/chroma
+```
+
+Start Uvicorn in another terminal:
+
+```bash
 uv run uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+The API uses `CHROMA_HOST` and `CHROMA_PORT`, which default locally to `localhost:8001`.
 
 Docker-backed local run from the repo root:
 
